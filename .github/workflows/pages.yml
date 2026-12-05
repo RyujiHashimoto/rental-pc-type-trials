@@ -18,6 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Decode binary assets
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib
+          src = pathlib.Path('assets-b64')
+          for p in src.rglob('*.b64'):
+              dest = pathlib.Path('assets') / p.relative_to(src).with_name(p.name[:-4])
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              dest.write_bytes(base64.b64decode(p.read_text()))
+              print('wrote', dest, dest.stat().st_size)
+          PY
       - name: Ensure Pages is enabled
         continue-on-error: true
         env:
