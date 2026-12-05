@@ -1,2 +1,3 @@
 # rental-pc-type-trials
-J-PROUT rental-pc.shop デザイン試作（非公開資料・noindex）
+
+rental-pc.shop トップページの型違い4種（検討用の試作・noindex）。本番サイトではありません。
